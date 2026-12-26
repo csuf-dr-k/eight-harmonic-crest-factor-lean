@@ -1,0 +1,28 @@
+{
+  "result": "proved",
+  "first_verified_at": "2026-12-24T18:38:43+00:00",
+  "local_reverification_at": "2026-12-26T13:31:23+00:00",
+  "source_sha256": "11f974997408488d92ac60622e233b80c3c372814e31c900d1353dc48fd42294",
+  "declarations": [
+    {
+      "file": "Research/Claim/Main.lean",
+      "name": "CFM.Eight.caseA",
+      "statement": "CFM.Eight.caseA : ∃ q,\n  CFM.Eight.InBox q ∧\n    CFM.Eight.TightBox q ∧\n      CFM.Eight.IsZero q ∧\n        (∀ (r : CFM.Eight.Point), CFM.Eight.InBox r ∧ CFM.Eight.IsZero r → r = q) ∧\n          (∀ (x : ℝ), |CFM.Eight.waveOf q.c q.s x| ≤ q.m) ∧\n            CFM.Eight.optimalPeak = q.m / √16 ∧\n              CFM.Eight.optimalCrestFactor = 2 * (q.m / √16) ∧\n                (∃ φ, CFM.Eight.peak φ = q.m / √16) ∧\n                  ∀ (φ : Fin 8 → ℝ),\n                    (∃ t ∈ Set.Icc 0 1, |CFM.Eight.unitWave φ t| = CFM.Eight.peak φ) ∧\n                      q.m / √16 ≤ CFM.Eight.peak φ ∧\n                        (CFM.Eight.peak φ = q.m / √16 ↔ CFM.Eight.Orbit q (CFM.Eight.rel φ)) ∧\n                          CFM.Eight.rms φ = 1 / 2 ∧ CFM.Eight.crestFactor φ = 2 * CFM.Eight.peak φ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "Research/Claim/Main.lean",
+      "name": "CFM.Eight.optimal_decimals",
+      "statement": "CFM.Eight.optimal_decimals : (0.6986711497 < CFM.Eight.optimalPeak ∧ CFM.Eight.optimalPeak < 0.6986711499) ∧\n  1.3973422994 < CFM.Eight.optimalCrestFactor ∧ CFM.Eight.optimalCrestFactor < 1.3973422998",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ]
+}
